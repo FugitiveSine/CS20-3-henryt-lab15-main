@@ -1,0 +1,92 @@
+1. Analysis of Dictionary Methods
+
+Fill in the asymptotic complexities of the different implementations/methods below.
+In all of them, we consider the number of key comparisons,
+and we let "n" refer to the number of records in the dictionary.
+
+UnsortedArrayDictionary
+* find
+    * worst case:   O(n)
+    * average case: O((n+1)/2)
+* insert
+    * worst case:   O(n)
+    * average case: O(n)
+* remove
+    * worst case:   O(n)
+    * average case: O((n+1)/2)
+
+HashTableOpen
+* find
+    * worst case:   O(n)
+    * average case: O(1)
+* insert
+    * worst case:   O(n)
+    * average case: O(1)
+* remove
+    * worst case:   O(n)
+    * average case: O(1)
+
+BinaryArrayBased
+* find
+    * worst case:   O(log(n))
+    * average case: O(log(n))
+* insert
+    * worst case:   O(n)
+    * average case: O(n)
+* remove
+    * worst case:   O(n)
+    * average case: O(n)
+
+
+2. Analysis of USPS simulator
+
+Your simulator uses these Dictionary methods, above.
+Provide the asymptotic complexity of the entire simulation.
+This time, "n" refers to how many orders the simulator is processing.
+
+When using the UnsortedArrayDictionary:
+* worst case: O(n^2)
+* average case: O(n^2)
+
+When using the HashTableOpen:
+* worst case: O(n^2)
+* average case: O(n)
+
+When using the BinaryArrayBased:
+* worst case: O(n^2)
+* average case: O(n^2)
+
+Briefly justify your answers:
+iterateQueue() has a for loop that calls objectInsertion(),
+and objectInsertion() calls checkOrder() which calls find() which is O(n).
+For worst case scenario They are all O(n^2) becasue it calls find() in a for loop and find() also uses a for loop making it O(n^2)
+For average HashTablOpen the average cases for its functions is O(1), called from a for loop in iterateQueue() results in O(n).
+For average case UnsortedArrayDictionary it has to sequentially search the dictionary by using a for loop which leads to O(n^2)
+For average case BinaryArrayBased, all its functions use a binary search while loop which leads to O(n^2)
+
+
+3. Experimental Results and Summary
+
+Fill in the table below with your experimental run times, in milliseconds:
+
+M           Unsorted...     HashTableOpen     BinaryArrayBased
+--------------------------------------------------------------
+     10     0               0                 0
+    100     0               0                 0
+   1000     9               2                 5
+ 10,000     642             23                336
+100,000     63431           247               31403
+
+Briefly describe the trends you see.
+Explain them by referring to your asymptotic analyses above.
+2-3 sentences:
+
+The sequential dictionary takes significantly longer than the hash method.
+Doing some simple math, the difference for the 1,000 orders is small which tells me they ran at nearly the same speed,
+while the 10,000 orders, 23^2 = 529 which is close to the 642 tells me that sequential took a little extra long to complete the process,
+for the 100,000 orders we can see there is a large gap but it aligns with my asympototic analysis of n^2 being the average case for the unsorted array,
+247^2 = 61,009 which is further off than the others but almost reaches 63,431.
+
+The BinaryArrayBased seems to have ran half as long as the Unsorted one did, 
+which tells me that being sorted and being able to binary search, is more effecient than just a sequential algorithm.
+This is is accurate because the time complexity for the binary list is slightly more efficient than brute forcing the entire list like how unsorted does.
